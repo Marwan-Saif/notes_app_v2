@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:notes_app_v2/components/add_note_form.dart';
 import 'package:notes_app_v2/cubits/add_note_cubit/add_note_cubit.dart';
 
@@ -14,6 +13,7 @@ class AddNoteBottomSheet extends StatelessWidget {
       child:
           BlocConsumer<AddNoteCubit, AddNoteState>(listener: (context, state) {
         if (state is AddNoteFaliure) {
+          // ignore: avoid_print
           print("failed  ${state.errMessage}");
         }
         if (state is AddNoteSuccess) {
